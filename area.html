@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Área de Membros — +150 Dinâmicas de Ballet</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --rose:       #C4687A;
+      --rose-light: #E8A0B4;
+      --rose-pale:  #F5D5DE;
+      --nude:       #F5EDE8;
+      --nude-dark:  #EAD8CF;
+      --gold:       #C9956C;
+      --gold-light: #E8B99A;
+      --charcoal:   #2C2C2C;
+      --gray-mid:   #6B6B6B;
+      --gray-light: #F2EEEC;
+      --white-silk: #FEFCFB;
+    }
+
+    * { font-family: 'Montserrat', sans-serif; box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: linear-gradient(160deg, #fdf0f3 0%, #f5ede8 60%, #fdf8f5 100%);
+      min-height: 100vh;
+    }
+
+    /* ── HEADER ── */
+    header {
+      background: #fff;
+      border-bottom: 1px solid var(--nude-dark);
+      padding: 0 24px;
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 16px rgba(196,104,122,0.08);
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .header-badge {
+      width: 42px; height: 42px;
+      background: linear-gradient(135deg, var(--rose), #a04d5f);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 14px rgba(196,104,122,0.35);
+      flex-shrink: 0;
+    }
+
+    .header-badge svg { width: 20px; height: 20px; fill: white; }
+
+    .header-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--charcoal);
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .header-sub {
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: var(--gray-mid);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .btn-logout {
+      background: var(--nude);
+      border: 1.5px solid var(--nude-dark);
+      color: var(--gray-mid);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 8px 18px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-family: 'Montserrat', sans-serif;
+    }
+    .btn-logout:hover {
+      background: var(--rose-pale);
+      border-color: var(--rose-light);
+      color: var(--rose);
+    }
+
+    /* ── HERO ── */
+    .hero {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 52px 24px 8px;
+      text-align: center;
+    }
+
+    .welcome-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--rose-pale);
+      color: var(--rose);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 7px 18px;
+      border-radius: 999px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      font-weight: 900;
+      color: var(--charcoal);
+      letter-spacing: -0.04em;
+      line-height: 1.15;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(135deg, var(--rose), #a04d5f);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero p {
+      color: var(--gray-mid);
+      font-size: 1rem;
+      font-weight: 500;
+      line-height: 1.6;
+      max-width: 520px;
+      margin: 0 auto 48px;
+    }
+
+    /* ── GRID ── */
+    .modules-grid {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 24px 80px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+    }
+
+    /* ── CARD MÓDULO ── */
+    .module-card {
+      background: #fff;
+      border-radius: 24px;
+      padding: 36px 28px 28px;
+      box-shadow: 0 8px 32px rgba(196,104,122,0.09), 0 2px 8px rgba(0,0,0,0.04);
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      position: relative;
+      overflow: hidden;
+      animation: fadeUp 0.6s ease-out both;
+    }
+
+    .module-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 50px rgba(196,104,122,0.15), 0 4px 16px rgba(0,0,0,0.06);
+    }
+
+    /* Card destaque — novo conteúdo */
+    .module-card.highlight::before {
+      content: 'NOVO';
+      position: absolute;
+      top: 18px; right: 18px;
+      background: linear-gradient(135deg, var(--gold), #a87050);
+      color: #fff;
+      font-size: 0.62rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.1em;
+    }
+
+    .module-icon-wrap {
+      width: 68px; height: 68px;
+      border-radius: 20px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 22px;
+      font-size: 2rem;
+      flex-shrink: 0;
+    }
+
+    .icon-rose  { background: linear-gradient(135deg, var(--rose-pale), #f0c8d4); }
+    .icon-gold  { background: linear-gradient(135deg, #fce9d8, #f5d0b4); }
+    .icon-lilac { background: linear-gradient(135deg, #ede8f5, #d8cff0); }
+    .icon-mint  { background: linear-gradient(135deg, #e3f5ee, #c4e8d8); }
+
+    .module-tag {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .tag-rose   { color: var(--rose); }
+    .tag-gold   { color: var(--gold); }
+    .tag-lilac  { color: #7c6bb0; }
+    .tag-mint   { color: #3a9e72; }
+
+    .module-name {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--charcoal);
+      letter-spacing: -0.03em;
+      margin-bottom: 10px;
+      line-height: 1.2;
+    }
+
+    .module-desc {
+      font-size: 0.85rem;
+      color: var(--gray-mid);
+      font-weight: 500;
+      line-height: 1.55;
+      flex: 1;
+      margin-bottom: 24px;
+    }
+
+    .module-items {
+      list-style: none;
+      margin-bottom: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .module-items li {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--charcoal);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .module-items li::before {
+      content: '';
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .rose-dot::before  { background: var(--rose); }
+    .gold-dot::before  { background: var(--gold); }
+    .lilac-dot::before { background: #7c6bb0; }
+    .mint-dot::before  { background: #3a9e72; }
+
+    .btn-access {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 14px 20px;
+      border-radius: 13px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      letter-spacing: 0.01em;
+      width: 100%;
+    }
+
+    .btn-rose {
+      background: linear-gradient(135deg, var(--rose), #a04d5f);
+      color: #fff;
+      box-shadow: 0 8px 24px rgba(196,104,122,0.35);
+    }
+    .btn-rose:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 34px rgba(196,104,122,0.48);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold), #a87050, var(--gold));
+      color: #fff;
+      box-shadow: 0 8px 24px rgba(201,149,108,0.35);
+    }
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 34px rgba(201,149,108,0.48);
+    }
+
+    .btn-lilac {
+      background: linear-gradient(135deg, #9585cc, #7c6bb0);
+      color: #fff;
+      box-shadow: 0 8px 24px rgba(124,107,176,0.35);
+    }
+    .btn-lilac:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 34px rgba(124,107,176,0.48);
+    }
+
+    .btn-mint {
+      background: linear-gradient(135deg, #4cbb8a, #3a9e72);
+      color: #fff;
+      box-shadow: 0 8px 24px rgba(58,158,114,0.35);
+    }
+    .btn-mint:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 34px rgba(58,158,114,0.48);
+    }
+
+    /* ── CARD MENSAL (wide) ── */
+    .module-card.wide {
+      grid-column: 1 / -1;
+      flex-direction: row;
+      gap: 32px;
+      align-items: center;
+      padding: 36px 40px;
+    }
+
+    .wide .module-icon-wrap {
+      width: 80px; height: 80px;
+      margin-bottom: 0;
+      flex-shrink: 0;
+      font-size: 2.4rem;
+    }
+
+    .wide .wide-content { flex: 1; }
+    .wide .module-name { font-size: 1.35rem; margin-bottom: 8px; }
+
+    .wide .btn-access {
+      width: auto;
+      padding: 14px 32px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 28px 24px;
+      border-top: 1px solid var(--nude-dark);
+      color: var(--gray-mid);
+      font-size: 0.75rem;
+      font-weight: 500;
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .module-card:nth-child(1) { animation-delay: 0.05s; }
+    .module-card:nth-child(2) { animation-delay: 0.15s; }
+    .module-card:nth-child(3) { animation-delay: 0.25s; }
+    .module-card:nth-child(4) { animation-delay: 0.35s; }
+    .module-card:nth-child(5) { animation-delay: 0.45s; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 640px) {
+      .module-card.wide {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+        padding: 32px 24px;
+      }
+      .wide .btn-access { width: 100%; }
+      header { padding: 0 16px; }
+      .header-title { font-size: 0.88rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-left">
+      <div class="header-badge">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 2C8 2 5 5.5 5 9c0 2.5 1.2 4.7 3 6.1V20h8v-4.9c1.8-1.4 3-3.6 3-6.1 0-3.5-3-7-7-7z"/>
+        </svg>
+      </div>
+      <div>
+        <div class="header-title">+150 Dinâmicas de Ballet</div>
+        <div class="header-sub">Área de Membros</div>
+      </div>
+    </div>
+    <button class="btn-logout" onclick="logout()">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+        <polyline points="16 17 21 12 16 7"/>
+        <line x1="21" y1="12" x2="9" y2="12"/>
+      </svg>
+      Sair
+    </button>
+  </header>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="welcome-badge">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      Bem-vinda à sua área exclusiva
+    </div>
+    <h1>Seu conteúdo completo<br><span>de ballet em um lugar</span></h1>
+    <p>Acesse suas dinâmicas, bônus e novidades mensais. Tudo organizado e pronto para você usar nas suas aulas.</p>
+  </div>
+
+  <!-- MÓDULOS -->
+  <div class="modules-grid">
+
+    <!-- Módulo 1: Dinâmicas -->
+    <div class="module-card">
+      <div class="module-icon-wrap icon-rose">🩰</div>
+      <div class="module-tag tag-rose">Módulo Principal</div>
+      <div class="module-name">+150 Dinâmicas de Ballet</div>
+      <p class="module-desc">Todo o acervo de dinâmicas organizadas por nível e objetivo para transformar suas aulas.</p>
+      <ul class="module-items">
+        <li class="rose-dot">Dinâmicas para iniciantes</li>
+        <li class="rose-dot">Exercícios intermediários</li>
+        <li class="rose-dot">Atividades avançadas</li>
+        <li class="rose-dot">Planilhas de planejamento</li>
+      </ul>
+      <a href="https://drive.google.com/LINK-DINAMICAS" target="_blank" class="btn-access btn-rose">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+        </svg>
+        Acessar Dinâmicas
+      </a>
+    </div>
+
+    <!-- Módulo 2: Bônus 1 — Lista de Músicas -->
+    <div class="module-card">
+      <div class="module-icon-wrap icon-gold">🎵</div>
+      <div class="module-tag tag-gold">Bônus Exclusivo</div>
+      <div class="module-name">Lista de Músicas por Fase</div>
+      <p class="module-desc">Sugestões de músicas ideais para cada etapa da aula, do aquecimento ao relaxamento.</p>
+      <ul class="module-items">
+        <li class="gold-dot">Músicas para aquecimento</li>
+        <li class="gold-dot">Músicas para exercícios no centro</li>
+        <li class="gold-dot">Músicas para diagonal e saltos</li>
+        <li class="gold-dot">Músicas para relaxamento</li>
+      </ul>
+      <a href="https://drive.google.com/LINK-BONUS-MUSICAS" target="_blank" class="btn-access btn-gold">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+        </svg>
+        Acessar Lista de Músicas
+      </a>
+    </div>
+
+    <!-- Módulo 3: Bônus 2 — Planejamento Semestral -->
+    <div class="module-card">
+      <div class="module-icon-wrap icon-lilac">📅</div>
+      <div class="module-tag tag-lilac">Bônus Exclusivo</div>
+      <div class="module-name">Planejamento Semestral</div>
+      <p class="module-desc">Template completo para organizar suas turmas com antecedência e sem estresse.</p>
+      <ul class="module-items">
+        <li class="lilac-dot">Template editável semestral</li>
+        <li class="lilac-dot">Organização por turma e nível</li>
+        <li class="lilac-dot">Cronograma de conteúdos</li>
+        <li class="lilac-dot">Planejamento de apresentações</li>
+      </ul>
+      <a href="https://drive.google.com/LINK-BONUS-PLANEJAMENTO" target="_blank" class="btn-access btn-lilac">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+        </svg>
+        Acessar Planejamento
+      </a>
+    </div>
+
+    <!-- Módulo 4: Bônus 3 — Fichas de Avaliação -->
+    <div class="module-card">
+      <div class="module-icon-wrap icon-mint">📋</div>
+      <div class="module-tag tag-mint">Bônus Exclusivo</div>
+      <div class="module-name">Fichas de Avaliação</div>
+      <p class="module-desc">Fichas prontas para acompanhar o desenvolvimento técnico e artístico dos alunos.</p>
+      <ul class="module-items">
+        <li class="mint-dot">Ficha de avaliação técnica</li>
+        <li class="mint-dot">Avaliação de postura e expressão</li>
+        <li class="mint-dot">Acompanhamento por período</li>
+        <li class="mint-dot">Relatório de evolução individual</li>
+      </ul>
+      <a href="https://drive.google.com/LINK-BONUS-FICHAS" target="_blank" class="btn-access btn-mint">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+        </svg>
+        Acessar Fichas de Avaliação
+      </a>
+    </div>
+
+    <!-- Módulo Mensal (wide) -->
+    <div class="module-card wide highlight">
+      <div class="module-icon-wrap icon-mint wide">🌸</div>
+      <div class="wide-content">
+        <div class="module-tag tag-mint">Atualização Mensal</div>
+        <div class="module-name">Novidades de Março 2026</div>
+        <p class="module-desc" style="margin-bottom:0">Conteúdo novo adicionado todo mês — dinâmicas inéditas, materiais extras e surpresas especiais para suas aulas.</p>
+      </div>
+      <a href="https://drive.google.com/LINK-MENSAL" target="_blank" class="btn-access btn-mint">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+        </svg>
+        Ver Novidades do Mês
+      </a>
+    </div>
+
+  </div>
+
+  <footer>© 2026 +150 Dinâmicas de Ballet — Todos os direitos reservados.</footer>
+
+  <script>
+    // ── PROTEÇÃO DE ROTA ─────────────────────────────────────────────
+    const session = JSON.parse(sessionStorage.getItem('ballet_auth') || 'null');
+    if (!session || !session.ok || Date.now() >= session.expires) {
+      window.location.href = 'index.html';
+    }
+    // ─────────────────────────────────────────────────────────────────
+
+    function logout() {
+      sessionStorage.removeItem('ballet_auth');
+      window.location.href = 'index.html';
+    }
+
+    // Atualiza título do módulo mensal dinamicamente
+    const months = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho',
+                    'Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+    const now = new Date();
+    const monthName = months[now.getMonth()];
+    const year = now.getFullYear();
+    document.querySelector('.module-card.wide .module-name').textContent =
+      `Novidades de ${monthName} ${year}`;
+  </script>
+</body>
+</html>
